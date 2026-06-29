@@ -1,636 +1,891 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anthony Jade Brosas - Professional Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        * {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .hero-gradient {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        
-        .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-        
-        .timeline-line {
-            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
-        }
-        
-        .skill-bar {
-            animation: fillBar 2s ease-out forwards;
-        }
-        
-        @keyframes fillBar {
-            from { width: 0; }
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.8s ease-out;
-        }
-        
-        @keyframes fadeIn {
-            from { 
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to { 
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .floating {
-            animation: float 3s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        .scroll-smooth {
-            scroll-behavior: smooth;
-        }
-        
-        .tool-icon {
-            transition: all 0.3s ease;
-        }
-        
-        .tool-icon:hover {
-            transform: scale(1.1) rotate(5deg);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jade Brosas — Virtual Assistant & Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7F0;
+    --sand:#EDE4D3;
+    --teal:#2A6F6F;
+    --teal-dark:#1F5454;
+    --coral:#E0673E;
+    --coral-dark:#C44F2A;
+    --ink:#2D2D2A;
+    --ink-soft:#5C5A52;
+    --line:#DDD3BE;
+    --white:#FFFFFF;
+    --radius:14px;
+    --max:1080px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.15;
+    color:var(--ink);
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--coral);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(251,247,240,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.3rem;
+    color:var(--teal-dark);
+  }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-size:0.95rem;
+    font-weight:500;
+  }
+  .nav-links a{
+    color:var(--ink-soft);
+    transition:color .2s ease;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--teal-dark);}
+  .nav-cta{
+    background:var(--coral);
+    color:var(--white) !important;
+    padding:10px 22px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.9rem;
+    transition:transform .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--coral-dark); transform:translateY(-1px);}
+  .nav-mobile-toggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--ink);cursor:pointer;}
+
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .nav-mobile-toggle{display:block;}
+    .nav-cta{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:90px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-120px;
+    right:-120px;
+    width:380px;
+    height:380px;
+    background:radial-gradient(circle, rgba(224,103,62,0.14), transparent 70%);
+    border-radius:50%;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.82rem;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+    background:rgba(42,111,111,0.1);
+    padding:7px 14px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:3.1rem;
+    margin-bottom:20px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--coral);
+  }
+  .hero p.lede{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--teal);
+    color:var(--white);
+    padding:14px 28px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.97rem;
+    transition:transform .2s ease, background .2s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--teal-dark); transform:translateY(-2px);}
+  .btn-secondary{
+    border:2px solid var(--ink);
+    color:var(--ink);
+    padding:12px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.97rem;
+    transition:all .2s ease;
+    display:inline-block;
+  }
+  .btn-secondary:hover{background:var(--ink); color:var(--white);}
+
+  /* hero visual: the "two sides" emblem */
+  .hero-emblem{
+    position:relative;
+    height:340px;
+    width:100%;
+    max-width:340px;
+    margin:0 auto;
+  }
+  .emblem-card{
+    position:absolute;
+    width:200px;
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:20px;
+    box-shadow:0 18px 40px rgba(45,45,42,0.1);
+    border:1px solid var(--line);
+  }
+  .emblem-card.admin{
+    top:0; left:0;
+    transform:rotate(-4deg);
+  }
+  .emblem-card.dev{
+    bottom:0; right:0;
+    transform:rotate(4deg);
+    background:var(--teal-dark);
+    color:var(--white);
+    border:none;
+  }
+  .emblem-card .tag{
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    opacity:0.65;
+    margin-bottom:8px;
+    white-space:nowrap;
+  }
+  .emblem-card .stat{
+    font-family:'Fraunces',serif;
+    font-size:1.7rem;
+    font-weight:600;
+    line-height:1.1;
+  }
+  .emblem-card .stat-label{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    line-height:1.4;
+  }
+  .emblem-card.dev .stat-label{color:rgba(255,255,255,0.75);}
+  .emblem-connector{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:46px;height:46px;
+    background:var(--coral);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:white;
+    font-size:1.3rem;
+    box-shadow:0 8px 20px rgba(224,103,62,0.4);
+    z-index:2;
+  }
+
+  @media (max-width:840px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero h1{font-size:2.3rem;}
+    .hero-emblem{margin-top:30px; height:300px; max-width:300px;}
+    .emblem-card{width:180px; padding:18px;}
+  }
+
+  @media (max-width:400px){
+    .hero-emblem{height:280px; max-width:260px;}
+    .emblem-card{width:160px; padding:16px;}
+    .emblem-card .stat{font-size:1.4rem;}
+    .emblem-card .stat-label{font-size:0.78rem;}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:80px 0;}
+  .section-head{
+    max-width:600px;
+    margin-bottom:48px;
+  }
+  .section-eyebrow{
+    font-size:0.82rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--coral-dark);
+    margin-bottom:10px;
+    display:block;
+  }
+  .section-head h2{
+    font-size:2.2rem;
+    margin-bottom:14px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    font-size:1.05rem;
+  }
+
+  /* ---------- THE BRIDGE / ABOUT ---------- */
+  .bridge{background:var(--sand);}
+  .bridge-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .bridge-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:32px;
+    border:1px solid var(--line);
+  }
+  .bridge-card .icon{
+    width:46px;height:46px;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;
+    margin-bottom:18px;
+  }
+  .bridge-card.admin .icon{background:rgba(42,111,111,0.12);}
+  .bridge-card.dev .icon{background:rgba(224,103,62,0.12);}
+  .bridge-card h3{font-size:1.3rem;margin-bottom:10px;}
+  .bridge-card p{color:var(--ink-soft);font-size:0.97rem;}
+  .bridge-note{
+    text-align:center;
+    margin-top:32px;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--teal-dark);
+  }
+
+  @media (max-width:760px){
+    .bridge-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- WORK / PROJECTS ---------- */
+  .work-tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:36px;
+    flex-wrap:wrap;
+  }
+  .work-tab{
+    padding:9px 18px;
+    border-radius:999px;
+    font-size:0.88rem;
+    font-weight:600;
+    border:1.5px solid var(--line);
+    color:var(--ink-soft);
+  }
+  .work-tab.active{
+    background:var(--ink);
+    color:var(--white);
+    border-color:var(--ink);
+  }
+
+  .project-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+    margin-bottom:24px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:26px;
+  }
+  .project-mark{
+    width:52px;height:52px;
+    border-radius:12px;
+    background:var(--teal);
+    color:white;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.2rem;
+    flex-shrink:0;
+  }
+  .project-mark.coral{background:var(--coral);}
+  .project-card h3{font-size:1.4rem;margin-bottom:4px;}
+  .project-role{
+    font-size:0.85rem;
+    color:var(--coral-dark);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .project-card p.desc{color:var(--ink-soft);margin-bottom:16px;}
+  .project-stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .stack-pill{
+    background:var(--sand);
+    color:var(--ink);
+    font-size:0.78rem;
+    font-weight:600;
+    padding:5px 12px;
+    border-radius:999px;
+  }
+  .project-link{
+    color:var(--teal-dark);
+    font-weight:600;
+    font-size:0.92rem;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .project-link:hover{text-decoration:underline;}
+
+  @media (max-width:600px){
+    .project-card{grid-template-columns:1fr;}
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .service-card{
+    padding:28px;
+    border-radius:var(--radius);
+    background:var(--white);
+    border:1px solid var(--line);
+  }
+  .service-card h3{font-size:1.15rem;margin-bottom:12px;}
+  .service-card ul{list-style:none;color:var(--ink-soft);font-size:0.94rem;}
+  .service-card li{margin-bottom:8px;padding-left:18px;position:relative;}
+  .service-card li::before{
+    content:"";
+    position:absolute;
+    left:0;top:9px;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--coral);
+  }
+
+  @media (max-width:840px){
+    .services-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--teal-dark);
+    color:var(--white);
+    border-radius:24px;
+    padding:60px 48px;
+    margin:0 28px;
+    max-width:calc(var(--max) - 56px);
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+  }
+  .contact h2{color:var(--white);font-size:2.1rem;margin-bottom:14px;}
+  .contact p{color:rgba(255,255,255,0.8);max-width:480px;margin:0 auto 30px;}
+  .contact-links{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .contact-link{
+    background:rgba(255,255,255,0.12);
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:background .2s ease;
+  }
+  .contact-link:hover{background:rgba(255,255,255,0.22);}
+  .contact-link.primary{
+    background:var(--coral);
+  }
+  .contact-link.primary:hover{background:var(--coral-dark);}
+
+  @media (max-width:600px){
+    .contact{padding:44px 24px;}
+    .contact h2{font-size:1.7rem;}
+  }
+
+  footer{
+    text-align:center;
+    padding:36px 0;
+    color:var(--ink-soft);
+    font-size:0.88rem;
+  }
+
+  /* ---------- OVERVIEW ---------- */
+  .overview p{
+    color:var(--ink-soft);
+    font-size:1.05rem;
+    max-width:680px;
+    margin-bottom:18px;
+  }
+  .overview p strong{color:var(--ink); font-weight:600;}
+  .overview-highlight{
+    background:var(--white);
+    border-left:4px solid var(--coral);
+    border-radius:0 10px 10px 0;
+    padding:18px 22px;
+    margin:28px 0;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.08rem;
+    color:var(--teal-dark);
+    max-width:640px;
+  }
+
+  /* ---------- EMPLOYMENT HISTORY ---------- */
+  .timeline{
+    position:relative;
+    padding-left:32px;
+    border-left:2px solid var(--line);
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:40px;
+  }
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-39px;
+    top:4px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--coral);
+    border:3px solid var(--cream);
+    box-shadow:0 0 0 2px var(--coral);
+  }
+  .timeline-date{
+    font-size:0.82rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--coral-dark);
+    margin-bottom:6px;
+  }
+  .timeline-item h3{font-size:1.25rem;margin-bottom:2px;}
+  .timeline-org{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  .timeline-item p.desc{
+    color:var(--ink-soft);
+    font-size:0.96rem;
+    max-width:620px;
+  }
+  .timeline-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:rgba(42,111,111,0.1);
+    color:var(--teal-dark);
+    font-size:0.8rem;
+    font-weight:600;
+    padding:5px 12px;
+    border-radius:999px;
+    margin-top:12px;
+  }
+
+  /* ---------- SKILLS & TOOLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .skills-col{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  .skills-col h3{
+    font-size:1.05rem;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .skills-col ul{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .skills-col li{
+    background:var(--sand);
+    color:var(--ink);
+    font-size:0.85rem;
+    font-weight:600;
+    padding:6px 13px;
+    border-radius:999px;
+  }
+
+  @media (max-width:840px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+</style>
 </head>
-<body class="bg-gray-50 scroll-smooth">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold gradient-text">AJB</div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="text-gray-700 hover:text-purple-600 transition">Home</a>
-                    <a href="#about" class="text-gray-700 hover:text-purple-600 transition">About</a>
-                    <a href="#journey" class="text-gray-700 hover:text-purple-600 transition">Journey</a>
-                    <a href="#skills" class="text-gray-700 hover:text-purple-600 transition">Skills</a>
-                    <a href="#services" class="text-gray-700 hover:text-purple-600 transition">Services</a>
-                    <a href="#contact" class="text-gray-700 hover:text-purple-600 transition">Contact</a>
-                </div>
-                <button id="mobileMenuBtn" class="md:hidden text-gray-700">
-                    <i class="fas fa-bars text-2xl"></i>
-                </button>
-            </div>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Jade Brosas</div>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Let's talk</a>
+    <button class="nav-mobile-toggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">● Available for new projects</span>
+      <h1>I keep your data <em>accurate</em> — and your systems <em>running</em>.</h1>
+      <p class="lede">Virtual assistant and web developer with a government background in records management. I've processed thousands of beneficiary records for DOLE Region VIII and built the web systems that track them.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Start a project</a>
+        <a href="#work" class="btn-secondary">See my work</a>
+      </div>
+    </div>
+    <div class="hero-emblem">
+      <div class="emblem-card admin">
+        <div class="tag">Admin & VA</div>
+        <div class="stat">1,000s</div>
+        <div class="stat-label">beneficiary records encoded & verified</div>
+      </div>
+      <div class="emblem-connector">⇄</div>
+      <div class="emblem-card dev">
+        <div class="tag">Web Dev</div>
+        <div class="stat">2</div>
+        <div class="stat-label">government systems shipped, end to end</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section overview" id="overview">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Overview</span>
+      <h2>A bit about how I work</h2>
+    </div>
+    <p>I keep busy executives and growing businesses organized — handling the admin work that drains your time so you can focus on what actually moves the needle.</p>
+    <p>For <strong>4+ years</strong> I've worked as an Admin & TUPAD Coordinator at the Department of Labor and Employment (DOLE), one of the Philippines' most compliance-heavy government offices. There, I managed thousands of beneficiary records, coordinated with local government units, handled client-facing inquiries, and prepared reports used in policy decisions — all under strict accuracy and confidentiality standards.</p>
+    <p>I was promoted from Encoder to Coordinator in under a year, and was recognized as <strong>Best Regional CLP Encoder of the Year</strong>.</p>
+    <p>I also hold an <strong>IT degree</strong>, which means I don't just follow instructions — I understand the tools and systems behind them. That's why I've gone on to build full web applications (Laravel + Vue) for government offices, on top of the admin and VA work.</p>
+    <div class="overview-highlight">"My Upwork history is new. My work ethic isn't — I'm happy to start with a small paid test task so you can see the quality before you commit."</div>
+  </div>
+</section>
+
+<section class="section" id="experience" style="background:var(--sand);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Employment history</span>
+      <h2>Where this experience comes from</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">May 2021 — Present</div>
+        <h3>TUPAD Coordinator</h3>
+        <div class="timeline-org">Department of Labor and Employment (DOLE) — Region 8</div>
+        <p class="desc">Handled the encoding and management of records for thousands of program beneficiaries — collecting, verifying, and organizing required documents including IDs, work logs, and payroll data. Worked closely with local government units to ensure accuracy and on-time submission, assisted walk-in clients, answered inquiries, and prepared detailed reports under government data-compliance standards using Excel, Google Sheets, and PDF tools daily.</p>
+        <span class="timeline-badge">🏆 Best Regional CLP Encoder of the Year</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">May 2021 — December 2021</div>
+        <h3>Government Internship Program (GIP) — CLP Encoder</h3>
+        <div class="timeline-org">North Leyte Field Office, DOLE — Region 8</div>
+        <p class="desc">Managed confidential profiles of child laborers under DOLE's Child Labor Program (CLP) with high accuracy and sensitivity. Encoded, updated, and verified beneficiary records for compliance with government data standards, coordinated with social workers and LGUs to validate information, and prepared reports used for program funding and policy decisions. Also provided general admin support, walk-in client assistance, and basic tech support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Skills & tools</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skills-col">
+        <h3>🗂️ Admin & VA</h3>
+        <ul>
+          <li>Data Entry</li>
+          <li>Administrative Support</li>
+          <li>Virtual Assistance</li>
+          <li>Accuracy Verification</li>
+          <li>Email Management</li>
+          <li>Calendar Management</li>
+          <li>File Management</li>
+          <li>Online Research</li>
+          <li>Data Cleaning</li>
+          <li>Office Administration</li>
+          <li>Customer Support</li>
+          <li>Typing</li>
+        </ul>
+      </div>
+      <div class="skills-col">
+        <h3>🧰 Tools & Software</h3>
+        <ul>
+          <li>Microsoft Excel</li>
+          <li>Google Sheets</li>
+          <li>Google Docs</li>
+          <li>PDF Conversion</li>
+          <li>Email Communication</li>
+          <li>CRM Software</li>
+          <li>Asana</li>
+          <li>Trello</li>
+        </ul>
+      </div>
+      <div class="skills-col">
+        <h3>💻 Web Development</h3>
+        <ul>
+          <li>Laravel 11</li>
+          <li>Vue.js</li>
+          <li>MySQL</li>
+          <li>Docker</li>
+          <li>Render & Vercel</li>
+          <li>REST APIs</li>
+          <li>Git</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bridge" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Why both?</span>
+      <h2>One skill, two forms</h2>
+      <p>Years coordinating government programs taught me that accuracy isn't optional — a wrong entry means a real person doesn't get paid. That same standard now shows up in how I write code and how I manage your inbox.</p>
+    </div>
+    <div class="bridge-grid">
+      <div class="bridge-card admin">
+        <div class="icon">📋</div>
+        <h3>The records side</h3>
+        <p>As Admin & TUPAD Coordinator at DOLE Region VIII, I encoded and verified beneficiary data against LGU lists, coordinated with local government partners, and kept program documentation audit-ready. This is also where I was nominated CLP Encoder of the Year for the whole region.</p>
+      </div>
+      <div class="bridge-card dev">
+        <div class="icon">💻</div>
+        <h3>The systems side</h3>
+        <p>I taught myself Laravel and Vue to build the tools my own office needed — and now I build them for clients. I've shipped two full government web systems from backend to deployed frontend, including fixing the unglamorous stuff: CORS, auth, deployment configs.</p>
+      </div>
+    </div>
+    <p class="bridge-note">"I don't just enter your data — I understand why it has to be right."</p>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Selected work</span>
+      <h2>What I've actually shipped</h2>
+      <p>Real projects, not mockups.</p>
+    </div>
+
+    <h3 style="font-size:1.1rem; margin-bottom:18px; color:var(--ink-soft); font-family:'Inter',sans-serif; font-weight:600;">Web Development</h3>
+
+    <div class="project-card">
+      <div class="project-mark">GT</div>
+      <div>
+        <h3>GovTrack</h3>
+        <div class="project-role">Full-stack document tracking system</div>
+        <p class="desc">A government document-tracking platform built end to end — Laravel 11 API backend, Vue.js frontend, deployed live with proper CORS, auth, and Docker configuration sorted out along the way.</p>
+        <div class="project-stack">
+          <span class="stack-pill">Laravel 11</span>
+          <span class="stack-pill">Vue.js</span>
+          <span class="stack-pill">Docker</span>
+          <span class="stack-pill">Render + Vercel</span>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
-            <div class="px-6 py-4 space-y-3">
-                <a href="#home" class="block text-gray-700 hover:text-purple-600 transition">Home</a>
-                <a href="#about" class="block text-gray-700 hover:text-purple-600 transition">About</a>
-                <a href="#journey" class="block text-gray-700 hover:text-purple-600 transition">Journey</a>
-                <a href="#skills" class="block text-gray-700 hover:text-purple-600 transition">Skills</a>
-                <a href="#services" class="block text-gray-700 hover:text-purple-600 transition">Services</a>
-                <a href="#contact" class="block text-gray-700 hover:text-purple-600 transition">Contact</a>
-            </div>
+        <a href="https://govtrack-frontend.vercel.app/" target="_blank" rel="noopener" class="project-link">View live site →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-mark">TS</div>
+      <div>
+        <h3>tssdapp</h3>
+        <div class="project-role">DOLE program management platform</div>
+        <p class="desc">Built for DOLE Region VIII to manage TUPAD and GIP programs, supply tracking, and multi-signatory document approval — including a public landing page with live program statistics.</p>
+        <div class="project-stack">
+          <span class="stack-pill">Laravel</span>
+          <span class="stack-pill">Vue 3</span>
+          <span class="stack-pill">MySQL</span>
         </div>
-    </nav>
+        <a href="https://tssdappbackend.vercel.app/" target="_blank" rel="noopener" class="project-link">View backend →</a>
+      </div>
+    </div>
 
-    <!-- Hero Section -->
-    <section id="home" class="pt-20 min-h-screen flex items-center">
-        <div class="container mx-auto px-6 py-12">
-            <div class="flex flex-col md:flex-row items-center justify-between">
-                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
-                    <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-4">
-                        Hi, I'm <span class="gradient-text">Anthony Jade Brosas</span>
-                    </h1>
-                    <p class="text-xl text-gray-600 mb-6">
-                        Admin Assistant & IT Support Specialist
-                    </p>
-                    <p class="text-gray-600 mb-8">
-                        From CLP Encoder to Regional Nominee - Delivering excellence in administrative support, 
-                        technical assistance, and customer service. Ready to bring my expertise to your virtual team.
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                        <a href="#contact" class="px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-full hover:shadow-lg transition transform hover:scale-105">
-                            Hire Me
-                        </a>
-                        <a href="#journey" class="px-8 py-3 border-2 border-purple-600 text-purple-600 rounded-full hover:bg-purple-600 hover:text-white transition">
-                            My Journey
-                        </a>
-                    </div>
-                    <div class="flex gap-4 mt-8">
-                        <a href="#" class="text-gray-600 hover:text-purple-600 transition">
-                            <i class="fab fa-linkedin text-2xl"></i>
-                        </a>
-                        <a href="#" class="text-gray-600 hover:text-purple-600 transition">
-                            <i class="fab fa-github text-2xl"></i>
-                        </a>
-                        <a href="#" class="text-gray-600 hover:text-purple-600 transition">
-                            <i class="fas fa-envelope text-2xl"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="md:w-1/2 flex justify-center">
-                    <div class="relative floating">
-                      <div class="w-80 h-80 rounded-full overflow-hidden border-4 border-white shadow-2xl">
-    <img 
-        src="https://scontent.fmnl17-6.fna.fbcdn.net/v/t39.30808-6/596942867_26199890239612138_6227125755096487327_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFSbXUMn_kmAMJNfOrLmDvp5jgtM-EssrfmOC0z4Syyt09skkaMe-GstVG9JJNCqPKZZF0HkRYBwkZRTphrfKwF&_nc_ohc=juWzvMZI_eoQ7kNvwEbKXWq&_nc_oc=Adk_NxiJHdaG0sjS11IeFkjRlLjMSL-fmZOfKlT0_afaLEGtlSXK_utZXkJLLBVQ6Jw&_nc_zt=23&_nc_ht=scontent.fmnl17-6.fna&_nc_gid=0-i0eGaDbBREZR7FsLZ9IQ&oh=00_Afmn1u5NG5J2Rm0BBY8Z4bsQ6kZM0gDYFRuB7sB9OaoltA&oe=693EB3D8" 
-        alt="Anthony Jade Brosas" 
-        class="w-full h-full object-cover"
-        loading="lazy"
-    >
-</div>
-                        <div class="absolute -bottom-4 -right-4 bg-white rounded-full p-4 shadow-lg">
-                            <i class="fas fa-award text-3xl text-purple-600"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <h3 style="font-size:1.1rem; margin:36px 0 18px; color:var(--ink-soft); font-family:'Inter',sans-serif; font-weight:600;">Admin & Virtual Assistant Work</h3>
+
+    <div class="project-card">
+      <div class="project-mark coral">TU</div>
+      <div>
+        <h3>TUPAD Beneficiary Records Management</h3>
+        <div class="project-role">DOLE Region VIII — TUPAD Coordinator</div>
+        <p class="desc">Encoded and cross-verified beneficiary data against LGU-submitted lists across multiple municipalities, coordinated directly with LGU partners to resolve discrepancies, and maintained payroll and program documentation for audit readiness.</p>
+        <div class="project-stack">
+          <span class="stack-pill">MS Excel</span>
+          <span class="stack-pill">Data Verification</span>
+          <span class="stack-pill">LGU Coordination</span>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">About Me</h2>
-            <div class="max-w-4xl mx-auto">
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-6">
-                        <div class="card-hover bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl">
-                            <div class="flex items-center mb-4">
-                                <i class="fas fa-briefcase text-2xl text-purple-600 mr-3"></i>
-                                <h3 class="text-xl font-semibold">Professional Experience</h3>
-                            </div>
-                            <p class="text-gray-600">
-                                Experienced Administrative Assistant at DOLE with a strong background in IT support. 
-                                Proven track record in managing administrative tasks, providing technical assistance, 
-                                and delivering exceptional customer service.
-                            </p>
-                        </div>
-                        <div class="card-hover bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-xl">
-                            <div class="flex items-center mb-4">
-                                <i class="fas fa-graduation-cap text-2xl text-purple-600 mr-3"></i>
-                                <h3 class="text-xl font-semibold">Education</h3>
-                            </div>
-                            <p class="text-gray-600">
-                                IT Graduate with comprehensive knowledge in technical support, system administration, 
-                                and information technology solutions.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="space-y-6">
-                        <div class="card-hover bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl">
-                            <div class="flex items-center mb-4">
-                                <i class="fas fa-trophy text-2xl text-purple-600 mr-3"></i>
-                                <h3 class="text-xl font-semibold">Achievement</h3>
-                            </div>
-                            <p class="text-gray-600">
-                                Nominee for CLP Encoder of the Year for Region 8 - Recognition for outstanding 
-                                performance and dedication in encoding and data management.
-                            </p>
-                        </div>
-                        <div class="card-hover bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-xl">
-                            <div class="flex items-center mb-4">
-                                <i class="fas fa-handshake text-2xl text-purple-600 mr-3"></i>
-                                <h3 class="text-xl font-semibold">Customer Service</h3>
-                            </div>
-                            <p class="text-gray-600">
-                                Excellent communication skills with experience in coordinating with LGU partners, 
-                                beneficiaries, and various stakeholders.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="project-card">
+      <div class="project-mark coral">CLP</div>
+      <div>
+        <h3>CLP Encoding — Regional Nominee</h3>
+        <div class="project-role">Government Internship Program → Admin Assistant</div>
+        <p class="desc">Started as a GIP encoder and was nominated CLP Encoder of the Year for all of Region VIII — recognition for accuracy and consistency across a high volume of beneficiary records.</p>
+        <div class="project-stack">
+          <span class="stack-pill">Data Encoding</span>
+          <span class="stack-pill">Document Management</span>
+          <span class="stack-pill">Quality Control</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Professional Journey -->
-    <section id="journey" class="py-20 bg-gray-50">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Professional Journey</h2>
-            <div class="max-w-4xl mx-auto">
-                <div class="relative">
-                    <!-- Timeline Line -->
-                    <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full timeline-line"></div>
-                    
-                    <!-- Timeline Items -->
-                    <div class="space-y-12">
-                        <!-- GIP Start -->
-                        <div class="flex items-center justify-between">
-                            <div class="w-5/12 text-right pr-8">
-                                <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
-                                    <h3 class="text-xl font-bold text-purple-600 mb-2">GIP CLP Encoder</h3>
-                                    <p class="text-sm text-gray-500 mb-2">Starting Point</p>
-                                    <p class="text-gray-600">
-                                        Began my journey as a Government Internship Program participant, 
-                                        learning the fundamentals of CLP encoding and data management.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="w-2/12 flex justify-center">
-                                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold z-10">
-                                    1
-                                </div>
-                            </div>
-                            <div class="w-5/12"></div>
-                        </div>
+<section class="section" id="services" style="background:var(--sand);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">How I can help</span>
+      <h2>Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>🗂️ Virtual Assistant & Data Entry</h3>
+        <ul>
+          <li>Data entry & encoding</li>
+          <li>Document organization & management</li>
+          <li>Email & inbox support</li>
+          <li>Web research</li>
+          <li>Spreadsheet cleanup & reports</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <h3>💻 Web Development</h3>
+        <ul>
+          <li>Laravel + Vue.js applications</li>
+          <li>Frontend builds & UI fixes</li>
+          <li>API integration</li>
+          <li>Deployment (Render, Vercel, Docker)</li>
+          <li>Bug fixes & maintenance</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <h3>🤝 Admin Coordination</h3>
+        <ul>
+          <li>Stakeholder communication</li>
+          <li>Records & compliance documentation</li>
+          <li>Process coordination</li>
+          <li>Government / NGO program support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-                        <!-- TUPAD Process -->
-                        <div class="flex items-center justify-between">
-                            <div class="w-5/12"></div>
-                            <div class="w-2/12 flex justify-center">
-                                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold z-10">
-                                    2
-                                </div>
-                            </div>
-                            <div class="w-5/12 pl-8">
-                                <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
-                                    <h3 class="text-xl font-bold text-purple-600 mb-2">TUPAD Program Management</h3>
-                                    <p class="text-sm text-gray-500 mb-2">Key Responsibilities</p>
-                                    <ul class="text-gray-600 space-y-2">
-                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Communication with LGU partners</li>
-                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Encoding beneficiaries to system</li>
-                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Data verification and validation</li>
-                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Program coordination</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+<section class="section" id="contact">
+  <div class="contact">
+    <h2>Let's work together</h2>
+    <p>Whether it's cleaning up your data, managing your admin work, or building your next web app — I'm ready to help.</p>
+    <div class="contact-links">
+      <a href="https://www.upwork.com/freelancers/~018b642434ea1d2e4c" target="_blank" rel="noopener" class="contact-link primary">View Upwork Profile →</a>
+      <a href="mailto:jadebrosas143@gmail.com" class="contact-link">✉ jadebrosas143@gmail.com</a>
+    </div>
+  </div>
+</section>
 
-                        <!-- Regional Nominee -->
-                        <div class="flex items-center justify-between">
-                            <div class="w-5/12 text-right pr-8">
-                                <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
-                                    <h3 class="text-xl font-bold text-purple-600 mb-2">Regional Nominee</h3>
-                                    <p class="text-sm text-gray-500 mb-2">CLP Encoder of the Year</p>
-                                    <p class="text-gray-600">
-                                        Recognized as nominee for CLP Encoder of the Year for all Region 8, 
-                                        acknowledging exceptional performance and dedication.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="w-2/12 flex justify-center">
-                                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold z-10">
-                                    3
-                                </div>
-                            </div>
-                            <div class="w-5/12"></div>
-                        </div>
+<footer>
+  <p>© 2026 Jade Brosas — Built with care, one record at a time.</p>
+</footer>
 
-                        <!-- Current Role -->
-                        <div class="flex items-center justify-between">
-                            <div class="w-5/12"></div>
-                            <div class="w-2/12 flex justify-center">
-                                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold z-10">
-                                    4
-                                </div>
-                            </div>
-                            <div class="w-5/12 pl-8">
-                                <div class="card-hover bg-white p-6 rounded-xl shadow-lg">
-                                    <h3 class="text-xl font-bold text-purple-600 mb-2">Admin Assistant & IT Support</h3>
-                                    <p class="text-sm text-gray-500 mb-2">Current Role at DOLE</p>
-                                    <p class="text-gray-600">
-                                        Providing comprehensive administrative support and IT assistance, 
-                                        leveraging technical skills and customer service excellence.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills & Tools -->
-    <section id="skills" class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Skills & Tools</h2>
-            
-            <!-- Technical Skills -->
-            <div class="max-w-6xl mx-auto mb-16">
-                <h3 class="text-2xl font-semibold mb-8 text-center">Technical Skills</h3>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-700 font-medium">Data Encoding & Management</span>
-                                <span class="text-purple-600">95%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div class="skill-bar bg-gradient-to-r from-purple-600 to-indigo-600 h-3 rounded-full" style="width: 95%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-700 font-medium">IT Support & Troubleshooting</span>
-                                <span class="text-purple-600">90%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div class="skill-bar bg-gradient-to-r from-purple-600 to-indigo-600 h-3 rounded-full" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-700 font-medium">Administrative Tasks</span>
-                                <span class="text-purple-600">95%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div class="skill-bar bg-gradient-to-r from-purple-600 to-indigo-600 h-3 rounded-full" style="width: 95%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-700 font-medium">Customer Service</span>
-                                <span class="text-purple-600">92%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div class="skill-bar bg-gradient-to-r from-purple-600 to-indigo-600 h-3 rounded-full" style="width: 92%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-700 font-medium">Communication & Coordination</span>
-                                <span class="text-purple-600">88%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div class="skill-bar bg-gradient-to-r from-purple-600 to-indigo-600 h-3 rounded-full" style="width: 88%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-700 font-medium">Document Management</span>
-                                <span class="text-purple-600">90%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div class="skill-bar bg-gradient-to-r from-purple-600 to-indigo-600 h-3 rounded-full" style="width: 90%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tools -->
-            <div class="max-w-6xl mx-auto">
-                <h3 class="text-2xl font-semibold mb-8 text-center">Tools & Software</h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-                    <div class="tool-icon text-center">
-                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl">
-                            <i class="fas fa-file-excel text-4xl text-green-600 mb-2"></i>
-                            <p class="text-sm font-medium">MS Excel</p>
-                        </div>
-                    </div>
-                    <div class="tool-icon text-center">
-                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl">
-                            <i class="fas fa-file-word text-4xl text-blue-600 mb-2"></i>
-                            <p class="text-sm font-medium">MS Word</p>
-                        </div>
-                    </div>
-                    <div class="tool-icon text-center">
-                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl">
-                            <i class="fas fa-file-powerpoint text-4xl text-orange-600 mb-2"></i>
-                            <p class="text-sm font-medium">MS PowerPoint</p>
-                        </div>
-                    </div>
-                    <div class="tool-icon text-center">
-                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl">
-                            <i class="fas fa-database text-4xl text-purple-600 mb-2"></i>
-                            <p class="text-sm font-medium">Database Systems</p>
-                        </div>
-                    </div>
-                    <div class="tool-icon text-center">
-                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl">
-                            <i class="fas fa-envelope text-4xl text-red-600 mb-2"></i>
-                            <p class="text-sm font-medium">Email Management</p>
-                        </div>
-                    </div>
-                    <div class="tool-icon text-center">
-                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl">
-                            <i class="fas fa-desktop text-4xl text-gray-600 mb-2"></i>
-                            <p class="text-sm font-medium">IT Support Tools</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="py-20 bg-gray-50">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Virtual Assistant Services</h2>
-            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <div class="card-hover bg-white p-8 rounded-xl shadow-lg">
-                    <div class="text-center mb-6">
-                        <div class="w-20 h-20 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-laptop text-3xl text-purple-600"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Administrative Support</h3>
-                    </div>
-                    <ul class="space-y-3 text-gray-600">
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Data Entry & Encoding</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Document Management</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Schedule Management</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Report Generation</li>
-                    </ul>
-                </div>
-                
-                <div class="card-hover bg-white p-8 rounded-xl shadow-lg">
-                    <div class="text-center mb-6">
-                        <div class="w-20 h-20 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-headset text-3xl text-purple-600"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Customer Service</h3>
-                    </div>
-                    <ul class="space-y-3 text-gray-600">
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Email Support</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Client Communication</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>LGU Coordination</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Stakeholder Management</li>
-                    </ul>
-                </div>
-                
-                <div class="card-hover bg-white p-8 rounded-xl shadow-lg">
-                    <div class="text-center mb-6">
-                        <div class="w-20 h-20 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-cogs text-3xl text-purple-600"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Technical Support</h3>
-                    </div>
-                    <ul class="space-y-3 text-gray-600">
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>IT Troubleshooting</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>System Navigation</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Software Training</li>
-                        <li><i class="fas fa-check text-green-500 mr-2"></i>Technical Documentation</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Get In Touch</h2>
-            <div class="max-w-4xl mx-auto">
-                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-8 rounded-2xl">
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div>
-                            <h3 class="text-2xl font-semibold mb-6">Let's Work Together</h3>
-                            <p class="text-gray-600 mb-6">
-                                I'm available for virtual assistant opportunities where I can apply my administrative 
-                                expertise, technical skills, and customer service experience.
-                            </p>
-                            <div class="space-y-4">
-                                <div class="flex items-center">
-                                    <i class="fas fa-envelope text-purple-600 mr-4"></i>
-                                    <span class="text-gray-700">anthonyjade.brosas@email.com</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <i class="fas fa-phone text-purple-600 mr-4"></i>
-                                    <span class="text-gray-700">+63 XXX XXX XXXX</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <i class="fas fa-map-marker-alt text-purple-600 mr-4"></i>
-                                    <span class="text-gray-700">Region 8, Philippines</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div>
-                            <form id="contactForm" class="space-y-4">
-                                <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none">
-                                <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none">
-                                <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none"></textarea>
-                                <button type="submit" class="w-full px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:shadow-lg transition transform hover:scale-105">
-                                    Send Message
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-8">
-        <div class="container mx-auto px-6 text-center">
-            <p>&copy; 2024 Anthony Jade Brosas. All rights reserved.</p>
-            <div class="flex justify-center gap-4 mt-4">
-                <a href="#" class="hover:text-purple-400 transition">
-                    <i class="fab fa-linkedin text-xl"></i>
-                </a>
-                <a href="#" class="hover:text-purple-400 transition">
-                    <i class="fab fa-github text-xl"></i>
-                </a>
-                <a href="#" class="hover:text-purple-400 transition">
-                    <i class="fas fa-envelope text-xl"></i>
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Close mobile menu when clicking on a link
-        const mobileLinks = mobileMenu.querySelectorAll('a');
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Form submission
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            // Show success message
-            const form = e.target;
-            const button = form.querySelector('button[type="submit"]');
-            const originalText = button.textContent;
-            button.textContent = 'Message Sent!';
-            button.classList.add('bg-green-600');
-            
-            // Reset form
-            form.reset();
-            
-            // Reset button after 3 seconds
-            setTimeout(() => {
-                button.textContent = originalText;
-                button.classList.remove('bg-green-600');
-            }, 3000);
-        });
-
-        // Add scroll effect to navigation
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 50) {
-                nav.classList.add('shadow-md');
-            } else {
-                nav.classList.remove('shadow-md');
-            }
-        });
-
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in');
-                }
-            });
-        }, observerOptions);
-
-        // Observe all sections
-        document.querySelectorAll('section').forEach(section => {
-            observer.observe(section);
-        });
-    </script>
 </body>
 </html>
